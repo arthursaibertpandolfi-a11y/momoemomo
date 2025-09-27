@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>2 Aninhos meu dengo hihihihi</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #fa777b, #ffb4a0);
+      text-align: center;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.2);
+      border-bottom: 2px solid #fff;
+    }
+
+    h1 {
+      font-size: 2.5em;
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin: 20px;
+    }
+
+    section img {
+      width: 250px;
+      height: auto;
+      margin: 10px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Corações animados */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 24px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    /* Contador */
+    #contador {
+      font-size: 1.5em;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    /* Botão surpresa */
+    .btn-surpresa {
+      padding: 15px 25px;
+      font-size: 1.2em;
+      background: #ff4b5c;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 30px 0;
+    }
+
+    .btn-surpresa:hover {
+      background: #ff2e44;
+      transform: scale(1.05);
+    }
+
+    /* Carta secreta */
+    .carta {
+      display: none;
+      background: white;
+      color: black;
+      width: 70%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      text-align: left;
+      line-height: 1.5em;
+      position: relative;
+      animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    
+.rainbow-animated {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+
+.rainbow-animated span {
+  display: inline-block;
+  animation: rainbowColor 3s linear infinite;
+  will-change: color, transform;
+}
+
+/* animações que mudam a cor (propriedade color é animável) e faz um leve "pulso" */
+@keyframes rainbowColor {
+  0%   { color: hsl(0,80%,52%);   transform: translateY(0); }
+  25%  { color: hsl(90,80%,52%);  transform: translateY(-4px); }
+  50%  { color: hsl(180,80%,52%); transform: translateY(0); }
+  75%  { color: hsl(270,80%,52%); transform: translateY(-4px); }
+  100% { color: hsl(360,80%,52%); transform: translateY(0); }
+}
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9em;
+      padding: 5px 10px;
+    }
+
+
+    /* texto digitado */
+    #texto-carta {
+      font-size: 1.2em;
+      white-space: pre-line;
+    }
+
+
+
+
+
+
+
+    .carta #texto-carta {
+  white-space: pre-wrap; /* mantém espaços e quebras de linha */
+  letter-spacing: normal; /* para não “grudar” as letras */
+}
+
+
+
+
+
+
+
+
+
+
+
+   /* botão do álbum */
+.btn-album {
+  padding: 15px 25px;
+  font-size: 1.2em;
+  background: #ff4b5c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 30px 0;
+}
+.btn-album:hover {
+  background: #ff2e44;
+  transform: scale(1.05);
+}
+
+/* Container do álbum */
+.album {
+  display: none; /* começa escondido */
+  background: white;
+  color: black;
+  width: 80%;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  animation: aparecer 0.8s ease forwards;
+  text-align: center;
+  position: relative;
+}
+
+/* botão de fechar */
+.album .close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  padding: 5px 10px;
+}
+
+/* grid de fotos */
+.album .fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.album .fotos img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+  transform: scale(0.9);
+  transition: transform 0.3s;
+}
+.album .fotos img:hover {
+  transform: scale(1);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Lightbox (fundo escuro) */
+.lightbox {
+  display: none; /* começa escondido */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Foto grande */
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  animation: zoomIn 0.4s ease;
+}
+
+/* Botão X para fechar */
+.lightbox .fechar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 2em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Animação de zoom */
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Lightbox (fundo escuro) */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  flex-direction: column;
+}
+
+/* Foto grande */
+.lightbox img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  animation: zoomIn 0.4s ease;
+}
+
+/* Botão X */
+.lightbox .fechar {
+  position: absolute;
+  top: 15px;
+  right: 30px;
+  color: white;
+  font-size: 2em;
+  cursor: pointer;
+}
+
+/* Botões prev/next */
+.lightbox .prev, .lightbox .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  font-size: 2em;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.lightbox .prev:hover, .lightbox .next:hover {
+  background: rgba(255,255,255,0.5);
+}
+.lightbox .prev { left: 20px; }
+.lightbox .next { right: 20px; }
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+  </style>
+</head>
+
+<script>
+  function splitLetters(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const text = el.textContent;
+    el.innerHTML = '';
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.style.animationDelay = (i * 0.06) + 's';
+      el.appendChild(span);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    splitLetters('.rainbow-animated');
+  });
+
+  function mostrarAlbum() {
+  document.getElementById("album").style.display = "block";
+}
+
+function fecharAlbum() {
+  document.getElementById("album").style.display = "none";
+}
+
+function abrirFoto(img) {
+  const lightbox = document.getElementById("lightbox");
+  const fotoGrande = document.getElementById("foto-grande");
+  fotoGrande.src = img.src; // pega a mesma foto clicada
+  lightbox.style.display = "flex"; // mostra o lightbox
+}
+
+function fecharFoto() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+let fotos = ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg", "foto7.jpg", "foto8.jpg", "foto9.jpg", "foto10.jpg", "foto11.jpg", "foto12.jpg", "foto13.jpg", "foto14.jpg", "foto15.jpg", "foto16.jpg", "foto17.jpg", "foto18.jpg", "foto19.jpg", "foto20.jpg", "foto21.jpg", "foto22.jpg", "foto23.jpg"];
+let fotoAtual = 0;
+
+function abrirFoto(index) {
+  fotoAtual = index;
+  document.getElementById("foto-grande").src = fotos[fotoAtual];
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function fecharFoto() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+function mudarFoto(direcao) {
+  fotoAtual += direcao;
+  if (fotoAtual < 0) fotoAtual = fotos.length - 1; // volta pra última
+  if (fotoAtual >= fotos.length) fotoAtual = 0;   // volta pra primeira
+  document.getElementById("foto-grande").src = fotos[fotoAtual];
+}
+
+</script>
+
+
+<body>
+  <header>
+    <h1>✨ Feliz 2 aninhos momozinho ✨</h1>
+    <div id="contador"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2> Não chora, não é pra chora 👁️👄👁️</h2>
+      <p>
+       Depois de 1 vem 2... depois de 2 vem o 3 e depois já é hora de casar em fafada. <br>
+       Eu to tentando escrever os textos e editar esse treco mas com o zoi chei de agua é dificil minina <br>
+       Eu vi video pra relembrar e pedi ajuda pro chat <span class="rainbow-animated">lgbt</span> em algumas coisas 🖐️ <br>
+       (o contador realmente funciona e pedi ajuda pra fazer essa viadagem no nome dele, odo)
+      </p>
+    </section>
+
+    <section>
+  <button class="btn-album" onclick="mostrarAlbum()">Abrir Álbum de Fotos 📸</button>
+
+  <div id="album" class="album">
+    <button class="close-btn" onclick="fecharAlbum()">X</button>
+    <h2>Nosso Álbum ❤️</h2>
+    <div class="fotos">
+      <img src="foto1.jpg" alt="Foto1" onclick="abrirFoto(0)">
+      <img src="foto2.jpg" alt="Foto2" onclick="abrirFoto(1)">
+      <img src="foto3.jpg" alt="Foto3" onclick="abrirFoto(2)">
+      <img src="foto21.jpg" alt="Foto21" onclick="abrirFoto(20)">
+      <img src="foto22.jpg" alt="Foto22" onclick="abrirFoto(21)">
+      <img src="foto6.jpg" alt="Foto6" onclick="abrirFoto(5)">
+      <img src="foto7.jpg" alt="Foto7" onclick="abrirFoto(6)">
+      <img src="foto8.jpg" alt="Foto8" onclick="abrirFoto(7)">
+      <img src="foto9.jpg" alt="Foto9" onclick="abrirFoto(8)">
+      <img src="foto10.jpg" alt="Foto10" onclick="abrirFoto(9)">
+      <img src="foto11.jpg" alt="Foto11" onclick="abrirFoto(10)">
+      <img src="foto12.jpg" alt="Foto12" onclick="abrirFoto(11)">
+      <img src="foto13.jpg" alt="Foto13" onclick="abrirFoto(12)">
+      <img src="foto23.jpg" alt="Foto23" onclick="abrirFoto(13)">
+      <img src="foto15.jpg" alt="Foto15" onclick="abrirFoto(14)">
+      <img src="foto16.jpg" alt="Foto16" onclick="abrirFoto(15)">
+      <img src="foto17.jpg" alt="Foto17" onclick="abrirFoto(16)">
+      <img src="foto18.jpg" alt="Foto18" onclick="abrirFoto(17)">
+      <img src="foto19.jpg" alt="Foto19" onclick="abrirFoto(18)">
+      <img src="foto20.jpg" alt="Foto20" onclick="abrirFoto(19)">
+      <img src="foto4.jpg" alt="Foto4" onclick="abrirFoto(3)">
+      <img src="foto5.jpg" alt="Foto5" onclick="abrirFoto(4)">
+      <img src="foto14.jpg" alt="Foto14" onclick="abrirFoto(13)">
+    </div>
+  </div>
+    </section>
+
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="fechar" onclick="fecharFoto()">&times;</span>
+  <img id="foto-grande" src="">
+  <button class="prev" onclick="mudarFoto(-1)">&#10094;</button>
+  <button class="next" onclick="mudarFoto(1)">&#10095;</button>
+</div>
+
+
+
+    <div id="lightbox" class="lightbox" onclick="fecharFoto()">
+  <span class="fechar">&times;</span>
+  <img id="foto-grande" src="">
+</div>
+
+
+    <section>
+      <h2>Vídeo Especial 🎥</h2>
+      <video controls width="300">
+        <source src="video.mp4" type="video/mp4">
+       
+      </video>
+    </section>
+
+    <section>
+      <h2>Mensagem Final 💌</h2>
+      <p>
+        Então mona, eu infelizmente só pensei esse ano em fazer um site, ai eu pensei em fazer cada ano uma versao diferente em html, ai eu fui pesquisar e na vdd o html2 já tem css e script, fiquei triste pq achava q era só depois °-° tava querendo fazer um site só de texto igual os antigão mas tive que fazer o bonitinho rosinha fofo <br>
+        Enfim, deu tudo certo e ficou bonitinho até hihihihhihi, mas agora tenho um problema, q é conseguir um link, se momo ta vendo isso no babaio ou no celular, é pq eu consegui, se momo estiver vendo no meu pc é pq nao deu certo akakakakaka<br>
+
+      </p>
+    </section>
+
+    <!-- Botão surpresa -->
+    <section>
+      <button class="btn-surpresa" onclick="mostrarCarta()">Clique aqui para sua surpresa 💝</button>
+      <div id="carta" class="carta">
+        <button class="close-btn" onclick="fecharCarta()">X</button>
+        <h2>Minha carta para você 💌</h2>
+        <p id="texto-carta"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito com muito carinho e sigilo por momo macho</p>
+  </footer>
+
+  <script>
+    // === Contador de dias ===
+    const inicio = new Date("2023-10-01");
+    const hoje = new Date();
+    const diffTime = Math.abs(hoje - inicio);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerText = `Estamos juntos a ${diffDays} dias! 💕`;
+
+    // === Corações caindo ===
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(criarCoracao, 500);
+
+    // === Carta surpresa com efeito de digitação ===
+    const mensagem = `Meu momozinhoinhodengogotosofafadaquentinha, chegamos em 2 aninhos juntos e a fafadeza só aumentou invez de diminuir igual muita gente fala, vc é e sempre vai ser desde o dia em que eu te conheci a pessoinha mais fofinha, linda, gracinha, fafada, companheira e talvez a pessoa com os gostos de filmes mais diferentes, enfim 🖐️ momozinho sempre vai ser a pessoa em que eu quero ao meu lado para sempre. Minina, vo limpa o zoi e tem q tomar cuidado com o teclado q ele nao é aprova de lagrima 🖐️🖐️🖐️🖐️. Mal vejo a hora de casar com momo e coisa o nosso apertamento hihihi (eu quero um puff, um tapetinho e uma mesinha entre a tv e sofá se couber) eu comprei um coiso pra momo tbm, nao sei se ja entreguei ou nao, eu comprei quando tava indo pra weg de madrugada, eu codei e nao consegui mimi, ai pensei no que eu poderia da pra momo, ai lembrei que momo queria flor, ai comprei uma flor que nao estraga, igual nosso amor ooowwwwnnnnn que dengooooooooo, num guento mais olhar pra esse pc aaaaaaaaa, acho que agora cabo tudo, só falta o video q eu nao sabo oq vou fazer ainda, enfim momozihno, meu presente é o melhor um bejoooooooooooooo ❤️❤️❤️❤️❤️❤️`;
+    let i = 0;
+    function mostrarCarta() {
+      const carta = document.getElementById("carta");
+      const texto = document.getElementById("texto-carta");
+      carta.style.display = "block";
+      texto.innerText = "";
+      i = 0;
+      digitarTexto();
+    }
+
+    function digitarTexto() {
+      if (i < mensagem.length) {
+        document.getElementById("texto-carta").innerText += mensagem.charAt(i);
+        i++;
+        setTimeout(digitarTexto, 40); // velocidade da digitação (ms)
+      }
+    }
+
+    function fecharCarta() {
+      document.getElementById("carta").style.display = "none";
+    }
+  </script>
+</body>
+</html>
